@@ -26,20 +26,7 @@ var project = new EntityFrameworkCoreProject
 };
 
 // Apply settings for Entity Framework Core project
-project.GlobalSelection(settings =>
-{
-    settings.ForceOverwrite = true;
-    settings.ConcurrencyToken = "Timestamp";
-    settings.AuditEntity = new AuditEntity
-    {
-        CreationUserColumnName = "CreationUser",
-        CreationDateTimeColumnName = "CreationDateTime",
-        LastUpdateUserColumnName = "LastUpdateUser",
-        LastUpdateDateTimeColumnName = "LastUpdateDateTime"
-    };
-});
-
-project.Selection("Sales.OrderHeader", settings => settings.EntitiesWithDataContracts = true);
+project.GlobalSelection(settings => settings.ForceOverwrite = true);
 
 // Build features for project, group all entities by schema into a feature
 project.BuildFeatures();
